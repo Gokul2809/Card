@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry, Sri 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose: #ff6b85;
+    --blush: #ff3d5e;
+    --cream: #0a0a0a;
+    --deep: #f5e6e8;
+    --gold: #e0957a;
+  }
+
+  body {
+    background: #0a0a0a;
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--deep);
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* Floating petals */
+  .petal {
+    position: fixed;
+    width: 12px;
+    height: 16px;
+    border-radius: 80% 0 80% 0;
+    opacity: 0;
+    animation: fall linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 0.7; }
+    100% { transform: translateY(110vh) rotate(360deg) translateX(40px); opacity: 0; }
+  }
+
+  .petal:nth-child(1)  { left: 5%;  background: #f4a7b5; animation-duration: 6s;  animation-delay: 0s;   width: 10px; height: 14px; }
+  .petal:nth-child(2)  { left: 15%; background: #f9c0c9; animation-duration: 8s;  animation-delay: 1s;   }
+  .petal:nth-child(3)  { left: 25%; background: #e8637a; animation-duration: 7s;  animation-delay: 2s;   width: 8px; height: 11px; }
+  .petal:nth-child(4)  { left: 35%; background: #fad4da; animation-duration: 9s;  animation-delay: 0.5s; }
+  .petal:nth-child(5)  { left: 50%; background: #f4a7b5; animation-duration: 6.5s;animation-delay: 1.5s; width: 14px; height: 18px; }
+  .petal:nth-child(6)  { left: 60%; background: #e8637a; animation-duration: 8.5s;animation-delay: 3s;   }
+  .petal:nth-child(7)  { left: 72%; background: #f9c0c9; animation-duration: 7.5s;animation-delay: 0.8s; width: 9px; height: 13px; }
+  .petal:nth-child(8)  { left: 82%; background: #fad4da; animation-duration: 6.8s;animation-delay: 2.2s; }
+  .petal:nth-child(9)  { left: 90%; background: #f4a7b5; animation-duration: 9.5s;animation-delay: 1.2s; width: 11px; height: 15px; }
+  .petal:nth-child(10) { left: 45%; background: #e8637a; animation-duration: 7.2s;animation-delay: 4s;   width: 8px; height: 10px; }
+
+  /* Page */
+  .page {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  /* Card */
+  .card {
+    background: rgba(20,10,12,0.92);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,107,133,0.25);
+    border-radius: 4px;
+    max-width: 560px;
+    width: 100%;
+    padding: 56px 48px 48px;
+    box-shadow: 0 8px 60px rgba(255,60,90,0.18), 0 0 40px rgba(255,60,90,0.06);
+    position: relative;
+    animation: rise 1.2s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 50%; transform: translateX(-50%);
+    width: 80px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--rose), transparent);
+  }
+
+  /* Heart */
+  .heart-wrap {
+    text-align: center;
+    margin-bottom: 28px;
+    animation: rise 1.4s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .heart {
+    display: inline-block;
+    font-size: 52px;
+    animation: pulse 1.8s ease-in-out infinite;
+    filter: drop-shadow(0 4px 16px rgba(232,99,122,0.4));
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.12); }
+  }
+
+  /* Name */
+  .name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 3.4rem);
+    font-style: italic;
+    color: var(--rose);
+    text-align: center;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+    animation: rise 1.5s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .name span {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    font-style: normal;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 28px 0;
+    animation: rise 1.6s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(232,99,122,0.3), transparent);
+  }
+  .divider-icon { color: var(--rose); font-size: 1.1rem; }
+
+  /* Message */
+  .message {
+    font-size: 1.18rem;
+    font-weight: 300;
+    line-height: 1.9;
+    color: #e8c8cc;
+    text-align: center;
+    animation: rise 1.7s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .message em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  /* Promise list */
+  .promises {
+    margin: 32px 0;
+    list-style: none;
+    animation: rise 1.8s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .promises li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,107,133,0.12);
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: #e8c8cc;
+    line-height: 1.6;
+  }
+  .promises li:last-child { border-bottom: none; }
+  .promises li .icon { color: var(--rose); font-size: 1.1rem; flex-shrink: 0; margin-top: 2px; }
+
+  /* Closing */
+  .closing {
+    text-align: center;
+    margin-top: 8px;
+    animation: rise 1.9s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .closing p {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: #e0b0b8;
+    font-style: italic;
+  }
+  .closing .sign {
+    margin-top: 18px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--rose);
+  }
+
+  /* Button */
+  .btn {
+    display: inline-block;
+    margin-top: 32px;
+    padding: 14px 40px;
+    background: var(--rose);
+    color: white;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+    box-shadow: 0 4px 20px rgba(232,99,122,0.3);
+    animation: rise 2s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .btn:hover {
+    background: #d44d64;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(232,99,122,0.45);
+  }
+  .btn:active { transform: translateY(0); }
+
+  /* Forgive message */
+  #forgive-msg {
+    display: none;
+    margin-top: 20px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--rose);
+    text-align: center;
+    animation: rise 0.6s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at 20% 20%, rgba(120,0,30,0.3) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 80%, rgba(100,0,25,0.25) 0%, transparent 55%),
+                radial-gradient(ellipse at 60% 10%, rgba(80,0,20,0.2) 0%, transparent 40%);
+    z-index: 0;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- Falling petals -->
+<div class="petal"></div>
+<div class="petal"></div>
+<div class="petal"></div>
+<div class="petal"></div>
+<div class="petal"></div>
+<div class="petal"></div>
+<div class="petal"></div>
+<div class="petal"></div>
+<div class="petal"></div>
+<div class="petal"></div>
+
+<div class="page">
+  <div class="card">
+
+    <div class="heart-wrap">
+      <span class="heart">💗</span>
+    </div>
+
+    <div class="name">
+      <span>A message for</span>
+      Sri
+    </div>
+
+    <div class="divider">
+      <span class="divider-icon">✦</span>
+    </div>
+
+    <p class="message">
+      Sri, I am truly, deeply <em>sorry</em>.<br>
+      My heart aches knowing that I hurt you,<br>
+      and I wish I could take it all back.<br><br>
+      You mean everything to me, and the last thing<br>
+      I ever wanted was to cause you pain.
+    </p>
+
+    <ul class="promises">
+      <li>
+        <span class="icon">🌹</span>
+        I promise to listen to you more carefully and understand your feelings before I speak.
+      </li>
+      <li>
+        <span class="icon">💌</span>
+        I promise to always be honest with you, no matter what.
+      </li>
+      <li>
+        <span class="icon">🕊️</span>
+        I promise to never let my pride stand between us again.
+      </li>
+      <li>
+        <span class="icon">🥺</span>
+        I am not worth person for you.I Missed You Sri!..
+      </li>
+    </ul>
+
+    <div class="closing">
+      <p>You are irreplaceable, Sri. My world is better with you in it.<br>
+      Please give me the chance to make things right.</p>
+      <div class="sign">Forever yours 💕</div>
+
+      <button class="btn" onclick="forgive()">I Love You AK!.. ❤️</button>
+      <div id="forgive-msg">Sorry Sri, Sri 🥺💗 I promise I won't let you down!</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function forgive() {
+    document.querySelector('.btn').style.display = 'none';
+    const msg = document.getElementById('forgive-msg');
+    msg.style.display = 'block';
+    // Burst extra hearts
+    for (let i = 0; i < 15; i++) {
+      const h = document.createElement('div');
+      h.style.cssText = `
+        position: fixed;
+        left: ${Math.random()*100}vw;
+        top: ${Math.random()*100}vh;
+        font-size: ${14 + Math.random()*30}px;
+        pointer-events: none;
+        z-index: 999;
+        animation: burst 1.5s ease forwards;
+        opacity: 1;
+      `;
+      h.textContent = ['💗','💖','💝','💕','❤️'][Math.floor(Math.random()*5)];
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 1600);
+    }
+  }
+
+  // Inject burst keyframe
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes burst {
+      0%   { transform: scale(0) translateY(0); opacity: 1; }
+      60%  { opacity: 1; }
+      100% { transform: scale(1.4) translateY(-60px); opacity: 0; }
+    }
+  `;
+  document.head.appendChild(style);
+</script>
+</body>
+</html>
